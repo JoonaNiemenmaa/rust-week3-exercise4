@@ -16,8 +16,8 @@ impl GameMap {
         }
     }
 
-    pub fn get_country_by_index(&self, i: usize) -> &Country {
-        match self.maat.get(i) {
+    pub fn get_country_by_index(&mut self, i: usize) -> &mut Country {
+        match self.maat.get_mut(i) {
             Some(country) => country,
             None => {
                 panic!("No such country.");

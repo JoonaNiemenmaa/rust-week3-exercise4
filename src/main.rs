@@ -5,7 +5,7 @@ use std::io;
 use crate::game::{GameMap::GameMap, Player::Player};
 
 fn main() {
-    let game_map = GameMap::new();
+    let mut game_map = GameMap::new();
 
     println!("| 1) Finland | 2) Sweden | 3) Norway | 4) Denmark |");
     println!("Choose your country: ");
@@ -18,7 +18,7 @@ fn main() {
 
     let valinta: usize = syöte.trim().parse().expect("Error parsing choice");
 
-    let player = Player::new(
+    let mut player = Player::new(
         match game_map.get_country_by_name(match valinta {
             1 => "Finland",
             2 => "Sweden",
@@ -90,6 +90,29 @@ fn main() {
 
                 println!("Country information:");
                 choice.print();
+            }
+            2 => {
+                game_map.list_countries();
+
+                syöte.clear();
+
+                io::stdin()
+                    .read_line(&mut syöte)
+                    .expect("Virhe luetessa syötevirtaa");
+
+                let choice: usize = match syöte.trim().parse() {
+                    Ok(choice) => choice,
+                    Err(_) => continue,
+                };
+
+                let choice = game_map.get_country_by_index(if choice > 0 {
+                    choice - 1
+                } else {
+                    println!("No such country.");
+                    continue;
+                });
+
+                player.conquer_nation(choice, String::new());
             }
             _ => println!("Invalid game input. Try again."),
         };
