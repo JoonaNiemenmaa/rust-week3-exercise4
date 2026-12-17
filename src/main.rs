@@ -49,7 +49,7 @@ fn main() {
             _ => println!("Unknown choice. Exiting."),
         };
 
-        println!("| 1) Spy on a country | 0) Exit program |");
+        println!("| 1) Spy on a country | 2) Invade a country | 0) Exit program |");
 
         syöte.clear();
 
